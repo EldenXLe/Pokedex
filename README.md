@@ -1,34 +1,50 @@
-# Pokedex
+# Pokédex
 
-Este é um projeto de Pokedex desenvolvido utilizando HTML, CSS e JavaScript como parte do Bootcamp Dio Fullstack. O objetivo deste projeto é criar uma aplicação web que exibe uma lista de Pokémon e permite visualizar detalhes de cada Pokémon, incluindo suas evoluções.
+Catálogo de Pokémon em JavaScript puro que consome a [PokéAPI](https://pokeapi.co): lista paginada, cores por tipo e página de detalhes com atributos e cadeia de evolução.
+
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
+![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)
+
+**Demo:** [pokedex-rho-khaki-63.vercel.app](https://pokedex-rho-khaki-63.vercel.app)
+
+![Lista de Pokémon](docs/lista.png)
 
 ## Funcionalidades
 
-- **Listagem de Pokémon**: Exibe uma lista de Pokémon com paginação.
-- **Detalhes do Pokémon**: Ao clicar em um Pokémon, exibe detalhes como nome, tipos, número, altura, peso, habilidades e evoluções.
-- **Responsividade**: Layout responsivo que se adapta a diferentes tamanhos de tela, com foco em mobile-first.
+- **Listagem paginada:** carrega 12 Pokémon por vez, com o botão *Load more*.
+- **Cards coloridos pelo tipo principal**, com número, nome, tipos e ilustração.
+- **Página de detalhes:** espécie, altura, peso, habilidades e cadeia de evolução, obtida em uma segunda chamada à API.
+- Layout responsivo, *mobile-first*.
 
-## Tecnologias Utilizadas
+## O que o projeto demonstra
 
-- **HTML5**: Estruturação das páginas.
-- **CSS3**: Estilização das páginas, incluindo responsividade.
-- **JavaScript**: Lógica de manipulação de dados e integração com a API.
-- **PokeAPI**: API utilizada para obter os dados dos Pokémon.
+- Consumo de API REST com `fetch` e Promises encadeadas (lista → detalhes de cada item → espécie → evolução).
+- Conversão da resposta da API para um modelo próprio (`pokemon-model.js`).
+- Manipulação do DOM sem framework.
 
-## Estrutura do Projeto
+## Estrutura
 
-- **assets**
-  - **css**
-    - `pokeDetails.css`: Estilos para a página de detalhes do Pokémon.
-    - `global.css`: Estilos globais do catalogo de pokémons.
+```
+index.html            # Lista
+details.html          # Detalhes de um Pokémon
+assets/
+├── js/
+│   ├── poke-api.js       # Integração com a PokéAPI
+│   ├── pokemon-model.js  # Modelo de dados
+│   ├── main.js           # Renderização e paginação da lista
+│   └── details.js        # Renderização dos detalhes
+└── css/                  # Estilos globais, da lista e dos detalhes
+```
 
-  - **js**
-    - `main.js`: Lógica principal para carregar e exibir a lista de Pokémon.
-    - `details.js`: Lógica para carregar e exibir os detalhes de um Pokémon específico.
-    - `poke-api.js`: Funções para integração com a PokeAPI.
-    - `pokemon-model.js`: Modelo de dados para os Pokémon.
-    
-- **index.html**: Página principal que exibe a lista de Pokémon.
-- **details.html**: Página de detalhes que exibe informações detalhadas de um Pokémon.
+## Como executar
 
+Não precisa de build nem de dependências. Clone o repositório e abra o `index.html` com um servidor estático, por exemplo:
 
+```bash
+git clone https://github.com/EldenXLe/Pokedex.git
+cd Pokedex
+npx serve .
+```
+
+Projeto iniciado no bootcamp Fullstack da DIO.
