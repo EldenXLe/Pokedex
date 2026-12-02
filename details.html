@@ -1,61 +1,82 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Detalhes do Pokémon</title>
+    <title>Pokédex</title>
+    <meta name="theme-color" content="#e3350d">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%23fff' stroke='%231f2430' stroke-width='3'/%3E%3Cpath d='M2 16a14 14 0 0 1 28 0z' fill='%23e3350d' stroke='%231f2430' stroke-width='3'/%3E%3Ccircle cx='16' cy='16' r='4.5' fill='%23fff' stroke='%231f2430' stroke-width='3'/%3E%3C/svg%3E">
 
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
-        integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="./assets/css/pokeDetails.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
-        rel="stylesheet">
+    <link rel="preconnect" href="https://pokeapi.co">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="./assets/css/global.css">
+    <link rel="stylesheet" href="./assets/css/pokeDetails.css">
 </head>
+
 <body>
-    <section class="content">
-        <div class="pokemon-details">
-            <div class="name-and-types">
-                <h1></h1>
-                <div class="types-container">
-                    <p class="types"></p>
-                </div>
-            </div>
-            <p class="number"></p>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand" href="./index.html"><span class="pokeball" aria-hidden="true"></span> Pokédex</a>
         </div>
+    </header>
 
-        <div class="pokemon-image">
-            <img src="" alt="">
-        </div>
+    <p id="status" class="status" role="status">Carregando…</p>
 
-        <div class="pokemon-info">
-            <h2>Informações</h2>
-            <div class="info-columns">
-                <div class="info-labels">
-                    <p>Espécie:</p>
-                    <p>Altura:</p>
-                    <p>Peso:</p>
-                    <p>Habilidades:</p>
+    <main id="details" class="details" hidden>
+        <section class="hero">
+            <a class="back" href="./index.html">&larr; Voltar</a>
+            <div class="hero-head">
+                <div>
+                    <h1 id="name"></h1>
+                    <ul id="types" class="types"></ul>
                 </div>
-                <div class="info-values">
-                    <p class="species"></p>
-                    <p class="height"></p>
-                    <p class="weight"></p>
-                    <p class="abilities"></p>
-                </div>
+                <span id="number" class="number"></span>
             </div>
-            
-            <div class="evolucoes">
-                <h2>Evoluções</h2>
-                <p class="evolution-chain"></p>
-            </div>
-        </div>
-    </section>
 
-    <script src="./assets/js/details.js"></script>
-    <script src="./assets/js/poke-api.js"></script>
+            <div class="hero-actions">
+                <button id="shinyButton" class="icon-btn" aria-pressed="false">✨ Shiny</button>
+                <button id="cryButton" class="icon-btn">🔊 Ouvir grito</button>
+            </div>
+
+            <div class="artwork">
+                <img id="photo" src="" alt="" width="300" height="300">
+            </div>
+        </section>
+
+        <section class="panel">
+            <p id="genus" class="genus"></p>
+            <p id="description" class="description" lang="en"></p>
+
+            <h2>Sobre</h2>
+            <dl class="info">
+                <dt>Altura</dt>
+                <dd id="height"></dd>
+                <dt>Peso</dt>
+                <dd id="weight"></dd>
+                <dt>Habilidades</dt>
+                <dd id="abilities"></dd>
+            </dl>
+
+            <h2>Status base</h2>
+            <ul id="stats" class="stats"></ul>
+
+            <h2>Fraquezas</h2>
+            <ul id="weaknesses" class="types weaknesses"></ul>
+
+            <h2>Evoluções</h2>
+            <div id="evolutions" class="evolutions"></div>
+
+            <nav id="nav" class="nav" aria-label="Navegar entre Pokémon"></nav>
+        </section>
+    </main>
+
     <script src="./assets/js/pokemon-model.js"></script>
+    <script src="./assets/js/poke-api.js"></script>
+    <script src="./assets/js/details.js"></script>
 </body>
+
 </html>

@@ -1,29 +1,163 @@
-* {
-    font-family: "Roboto", sans-serif;
+*,
+*::before,
+*::after {
     box-sizing: border-box;
 }
 
+:root {
+    --red: #e3350d;
+    --red-dark: #b8290a;
+    --bg: #f3f5f9;
+    --surface: #ffffff;
+    --text: #1f2430;
+    --muted: #6b7280;
+    --border: #e5e7eb;
+    --radius: 1.25rem;
+    --shadow: 0 10px 30px -12px rgb(15 23 42 / 0.25);
+    font-family: "Poppins", system-ui, sans-serif;
+    color: var(--text);
+}
+
 body {
-    background-color: #ecf3f1;
-}
-
-.content {
-    padding: 1rem;
-    background-color: white;
-    width: 100vw;
-    height: 100vh;
-}
-
-.content h1 {
     margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
 }
 
-@media screen and (min-width: 992px) {
-    .content {
-        max-width: 992px;
-        margin: 1rem auto;
-        height: auto;
-        border-radius: 1rem;
+img {
+    display: block;
+    max-width: 100%;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+:focus-visible {
+    outline: 3px solid #2563eb;
+    outline-offset: 3px;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--red);
+    box-shadow: 0 2px 12px rgb(0 0 0 / 0.15);
+}
+
+.topbar-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.75rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.35rem;
+    text-decoration: none;
+}
+
+/* pokébola desenhada em CSS, sem imagem extra */
+.pokeball {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 50%;
+    border: 3px solid #1f2430;
+    background: linear-gradient(#fff 0 0) center / 100% 3px no-repeat,
+        linear-gradient(to bottom, #ff5b3a 50%, #fff 50%);
+    position: relative;
+}
+
+.pokeball::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: 0.6rem;
+    height: 0.6rem;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #1f2430;
+}
+
+.status {
+    text-align: center;
+    color: var(--muted);
+    margin: 2rem 0;
+}
+
+.status:empty {
+    display: none;
+}
+
+.btn {
+    border: none;
+    border-radius: 999px;
+    padding: 0.7rem 1.6rem;
+    background: var(--red);
+    color: #fff;
+    font-weight: 600;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover {
+    background: var(--red-dark);
+}
+
+.btn:active {
+    transform: scale(0.97);
+}
+
+/* ---------- tipos ---------- */
+.type-normal { --type: #a8a77a; }
+.type-fire { --type: #ee8130; }
+.type-water { --type: #6390f0; }
+.type-electric { --type: #e6bc2f; }
+.type-grass { --type: #7ac74c; }
+.type-ice { --type: #6fc9c3; }
+.type-fighting { --type: #c22e28; }
+.type-poison { --type: #a33ea1; }
+.type-ground { --type: #d4a94f; }
+.type-flying { --type: #a98ff3; }
+.type-psychic { --type: #f95587; }
+.type-bug { --type: #a6b91a; }
+.type-rock { --type: #b6a136; }
+.type-ghost { --type: #735797; }
+.type-dragon { --type: #6f35fc; }
+.type-dark { --type: #705746; }
+.type-steel { --type: #9a9ab8; }
+.type-fairy { --type: #e584b8; }
+
+.type {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #fff;
+    background: rgb(255 255 255 / 0.25);
+}
+
+.type.solid {
+    background: var(--type);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        animation: none !important;
     }
-    
 }
